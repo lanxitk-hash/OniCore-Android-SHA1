@@ -1,0 +1,36 @@
+name: Build OniCore APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Configure Flutter Android SDK path
+        run: echo "flutter.sdk=$FLUTTER_ROOT" > android/local.properties
+      - name: Install Gradle and generate wrapper
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+      - name: Generate Gradle wrapper
+        run: cd android && gradle wrapper --gradle-version 8.7
+      - name: Flutter dependencies
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+      - name: Build release APK
+        run: flutter build apk --release
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OniCore-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
