@@ -31,10 +31,10 @@ jobs:
       - name: Install Gradle and generate wrapper
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.7
+          gradle-version: 9.5.0
 
       - name: Generate Gradle wrapper
-        run: cd android && gradle wrapper --gradle-version 8.7
+        run: cd android && gradle wrapper --gradle-version 9.5.0
 
       - name: Flutter dependencies
         run: flutter pub get
