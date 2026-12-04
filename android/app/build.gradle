@@ -6,8 +6,18 @@ plugins {
 
 android {
     namespace 'com.onicore.app'
-    compileSdk 35
+    compileSdk 36
     ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
     defaultConfig {
         applicationId 'com.onicore.app'
         minSdk 26
@@ -16,7 +26,10 @@ android {
         versionName '1.0.0'
     }
 }
-flutter { source '../..' }
+
+flutter {
+    source '../..'
+}
 
 dependencies {
     implementation 'dev.rikka.shizuku:api:13.1.5'
