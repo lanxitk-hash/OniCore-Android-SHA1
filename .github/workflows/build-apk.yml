@@ -1,44 +1,70 @@
 name: Build OniCore APK
+
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
+
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+
       - name: Configure Flutter Android SDK path
         run: echo "flutter.sdk=$FLUTTER_ROOT" > android/local.properties
-      - name: Install Gradle and generate wrapper
+
+      - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.3.1
+
       - name: Generate Gradle wrapper
         run: cd android && gradle wrapper --gradle-version 9.3.1
+
       - name: Flutter dependencies
         run: flutter pub get
+
       - name: Analyze
         run: flutter analyze --no-fatal-infos
+
       - name: Build release APK
-        run: cd android && ./gradlew :app:assembleRelease --no-daemon --stacktrace --info 2>&1 | tee kotlin-build.log
+        run: |
+          set -o pipefail
+          cd android
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace --info 2>&1 | tee ../kotlin-build.log
+
+      - name: Upload Kotlin build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OniCore-Kotlin-Build-Log
+          path: kotlin-build.log
+          if-no-files-found: warn
+
       - name: Diagnose APK output
         if: always()
         run: find android/app/build -type f -name "*.apk" -print 2>/dev/null || true
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: OniCore-APK
           path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
           retention-days: 30
