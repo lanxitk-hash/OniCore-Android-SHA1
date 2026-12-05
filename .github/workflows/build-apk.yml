@@ -45,6 +45,14 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release
 
+      - name: Diagnose APK output
+        if: always()
+        run: |
+          echo "=== APK FILES ==="
+          find build android/app/build -type f -name "*.apk" -print 2>/dev/null || true
+          echo "=== BUILD OUTPUT DIRECTORIES ==="
+          find build android/app/build -maxdepth 6 -type d 2>/dev/null | sort || true
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
