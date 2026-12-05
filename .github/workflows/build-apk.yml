@@ -32,7 +32,7 @@ jobs:
       - name: Analyze
         run: flutter analyze --no-fatal-infos
       - name: Build release APK
-        run: cd android && ./gradlew :app:assembleRelease --no-daemon --stacktrace --info
+        run: cd android && ./gradlew :app:assembleRelease --no-daemon --stacktrace --info 2>&1 | tee kotlin-build.log
       - name: Diagnose APK output
         if: always()
         run: find android/app/build -type f -name "*.apk" -print 2>/dev/null || true
