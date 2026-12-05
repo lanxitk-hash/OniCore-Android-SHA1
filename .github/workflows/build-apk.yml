@@ -57,6 +57,16 @@ jobs:
           path: kotlin-build.log
           if-no-files-found: warn
 
+      - name: Show Kotlin compiler errors
+        if: always()
+        run: |
+          echo "===== KOTLIN ERRORS ====="
+          if [ -f kotlin-build.log ]; then
+            grep -nE '(^e: |error:|Unresolved reference|Type mismatch|Cannot infer)' kotlin-build.log | head -100 || true
+          else
+            echo "kotlin-build.log NOT FOUND"
+          fi
+
       - name: Diagnose APK output
         if: always()
         run: find android/app/build -type f -name "*.apk" -print 2>/dev/null || true
