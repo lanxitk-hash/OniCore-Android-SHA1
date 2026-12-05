@@ -5,7 +5,7 @@ const categories = <String, IconData>{
   'Home': Icons.home_rounded, 'Apps': Icons.apps_rounded, 'Device': Icons.devices_rounded,
   'Display': Icons.display_settings_rounded, 'Battery': Icons.battery_charging_full_rounded,
   'Network': Icons.wifi_rounded, 'Gaming': Icons.sports_esports_rounded,
-  'System': Icons.settings_suggest_rounded, 'Misc': Icons.widgets_rounded,
+  'System': Icons.settings_suggest_rounded, 'Misc': Icons.widgets_rounded, 'Advanced': Icons.science_rounded,
 };
 
 final tools = <ToolItem>[
@@ -92,6 +92,10 @@ final tools = <ToolItem>[
   _t('Traceur','Traceur','Open system tracing tools where available','System','developer',Icons.query_stats),
   _t('Background Services','Background Services','Inspect running services in developer options','System','developer',Icons.settings),
   _t('Automatic Startup','Settings Boot Actions','Review startup and background app controls','System','apps',Icons.power_settings_new),
+  // Advanced tools (separate section)
+  _t('Secret Codes','Secret Codes','Open the dedicated diagnostics and secret-code reference','Advanced','secretCodes',Icons.password),
+  _t('Restart System UI','Restart System UI','Restart Android System UI after explicit privileged confirmation','Advanced','restartSystemUI',Icons.restart_alt),
+
   // Misc
   _t('Sound Settings','Sound Settings','Open sound, vibration and audio controls','Misc','sound',Icons.volume_up),
   _t('System Sounds','System Sounds','Configure system sounds and touch feedback','Misc','sound',Icons.music_note),

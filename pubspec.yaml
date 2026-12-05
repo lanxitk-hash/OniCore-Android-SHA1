@@ -1,7 +1,7 @@
 name: onicore
 description: Premium Android system tools for Xiaomi, Redmi and POCO.
 publish_to: none
-version: 1.0.0+1
+version: 7.3.2+732
 environment:
   sdk: '>=3.3.0 <4.0.0'
 dependencies:
